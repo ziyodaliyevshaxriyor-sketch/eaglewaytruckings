@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EagleWay Trucking Application</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+  .container { max-width: 700px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  img.logo { display: block; margin: 0 auto 20px; max-width: 200px; }
+  h2 { text-align: center; margin-bottom: 20px; color: #0A2A57; }
+  label { display: block; margin-top: 15px; font-weight: bold; }
+  input[type=text], input[type=email], input[type=tel], input[type=file], select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+  .submit { margin-top: 20px; padding: 12px; width: 100%; background: #0A2A57; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+  .submit:hover { background: #1E3A8A; }
+  .contact { margin-top: 40px; }
+  .contact h3 { color: #0A2A57; }
+  .contact p { margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="5747eafe-92a2-4d3a-bd12-bd6f1feda7a7.png" alt="EagleWay Trucking Logo" class="logo">
+  <h2>EagleWay Trucking Application</h2>
+
+  <form id="appForm">
+    <label>Full Name</label>
+    <input name="fullname" type="text" value="Shane Taylor">
+
+    <label>Phone</label>
+    <input name="phone" type="tel" placeholder="(xxx) xxx-xxxx">
+
+    <label>Telegram</label>
+    <input name="telegram" type="text" placeholder="@yourtelegram">
+
+    <label>Email</label>
+    <input name="email" type="email" placeholder="example@domain.com">
+
+    <label>Base</label>
+    <input name="base" type="text" value="GA, OH, IL">
+
+    <label>OTR Experience (years)</label>
+    <select name="otr">
+      <option value="0">0-1</option>
+      <option value="2">2+</option>
+    </select>
+
+    <label>Trailer</label>
+    <select name="trailer">
+      <option>Dry Van</option>
+      <option>Reefer</option>
+      <option>Dry Van + Reefer</option>
+    </select>
+
+    <label>Amazon Experience</label>
+    <select name="amazon">
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+
+    <label>Last Company Name</label>
+    <input name="company" type="text">
+
+    <label>Zip Code</label>
+    <input name="zip" pattern="[0-9]{5}" maxlength="5">
+
+    <label>Ready to Start (date or ASAP)</label>
+    <input name="ready" placeholder="e.g. 2025-12-20 or ASAP">
+
+    <label>CDL Front (upload)</label>
+    <input type="file" name="cdl_front">
+
+    <label>CDL Back (upload)</label>
+    <input type="file" name="cdl_back">
+
+    <label>Medical Card (upload)</label>
+    <input type="file" name="medical">
+
+    <input type="submit" value="Submit Application" class="submit">
+  </form>
+
+  <div class="contact">
+    <h3>Contact Us / Bases</h3>
+    <p>Illinois (IL) – Chicago</p>
+    <p>Georgia (GA) – Atlanta</p>
+    <p>Ohio (OH) – Dayton</p>
+  </div>
+</div>
+
+<script>
+const paymentMap = { "0": "Pay: 26% / 60 CPM | 800+ miles daily | 4000 weekly", "2": "Pay: 28% / 65 CPM | 800+ miles daily | 4000 weekly" };
+
+document.querySelector('[name="otr"]').addEventListener('change', function() {
+  alert(paymentMap[this.value]);
+});
+
+document.getElementById('appForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  let body = '';
+  body += '👤 Full Name: ' + f.get('fullname') + '\n';
+  body += '📞 Phone: ' + f.get('phone') + '\n';
+  body += '📧 Email: ' + f.get('email') + '\n';
+  body += '💬 Telegram: ' + f.get('telegram') + '\n';
+  body += '📍 Base: ' + f.get('base') + '\n';
+  body += '🚛 OTR Experience: ' + f.get('otr') + '\n';
+  body += '💵 Pay Plan: ' + paymentMap[f.get('otr')] + '\n';
+  body += '🚚 Trailer: ' + f.get('trailer') + '\n';
+  body += '📦 Amazon Exp: ' + f.get('amazon') + '\n';
+  body += '🏢 Last Company: ' + f.get('company') + '\n';
+  body += '📍 Zip Code: ' + f.get('zip') + '\n';
+  body += '🚦 Ready: ' + f.get('ready') + '\n';
+  body += '💰 Note: Only hazmat load if applicable\n';
+
+  const mailto = 'mailto:shaxriyor.z@icloud.com?subject=EagleWay Application&body=' + encodeURIComponent(body);
+  window.location.href = mailto;
+  alert('Your email app will open. Please attach CDL & Medical files manually.');
+});
+</script>
+
+</body>
+</html>
